@@ -16,6 +16,20 @@ const PokerApp = () => {
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
 
+  // Set poker background
+  useEffect(() => {
+    document.body.style.backgroundImage = `url(${pokerCardsBg})`;
+    document.body.style.backgroundSize = 'cover';
+    document.body.style.backgroundPosition = 'center';
+    document.body.style.backgroundRepeat = 'no-repeat';
+    document.body.style.backgroundAttachment = 'fixed';
+    
+    return () => {
+      // Cleanup on unmount
+      document.body.style.backgroundImage = '';
+    };
+  }, []);
+
   // Login Component
   const LoginScreen = () => {
     const [code, setCode] = useState('');
