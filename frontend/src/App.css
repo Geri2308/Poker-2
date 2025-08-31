@@ -26,10 +26,10 @@ body {
   color: var(--poker-white);
   min-height: 100vh;
   position: relative;
-  background-color: #001a33;
+  background: linear-gradient(135deg, #0052cc 0%, #002966 50%, #0f5132 100%);
 }
 
-/* Poker Cards Background Layer */
+/* Poker pattern overlay for visual interest */
 body::before {
   content: "";
   position: fixed;
@@ -37,30 +37,22 @@ body::before {
   left: 0;
   right: 0;
   bottom: 0;
-  background-image: url('/poker-cards-bg.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  opacity: 0.4;
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(255,215,0,0.1) 0%, transparent 30%),
+    radial-gradient(circle at 75% 75%, rgba(255,215,0,0.1) 0%, transparent 30%),
+    radial-gradient(circle at 25% 75%, rgba(220,53,69,0.1) 0%, transparent 30%),
+    radial-gradient(circle at 75% 25%, rgba(0,0,0,0.1) 0%, transparent 30%);
+  background-size: 300px 300px, 250px 250px, 200px 200px, 150px 150px;
+  background-position: 0 0, 150px 150px, 100px 200px, 200px 50px;
+  animation: pokerPattern 30s linear infinite;
   pointer-events: none;
   z-index: -2;
 }
 
-/* Light overlay for better text readability */
-body::after {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: 
-    radial-gradient(circle at 30% 70%, rgba(0,82,204,0.3) 0%, transparent 70%),
-    radial-gradient(circle at 70% 30%, rgba(0,41,102,0.3) 0%, transparent 70%),
-    linear-gradient(135deg, rgba(15,81,50,0.6) 0%, rgba(10,61,38,0.7) 100%);
-  pointer-events: none;
-  z-index: -1;
+@keyframes pokerPattern {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-20px, -20px) rotate(180deg); }
+  100% { transform: translate(0, 0) rotate(360deg); }
 }
 
 /* Content above all overlays */
