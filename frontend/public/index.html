@@ -89,7 +89,106 @@
                 </p>
             </div>
         </a>
+        <!-- PWA Service Worker Registration -->
         <script>
+            // Register Service Worker for PWA functionality
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', function() {
+                    navigator.serviceWorker.register('/sw.js')
+                        .then(function(registration) {
+                            console.log('🎰 ServiceWorker registration successful:', registration.scope);
+                            
+                            // Listen for updates
+                            registration.addEventListener('updatefound', () => {
+                                const newWorker = registration.installing;
+                                newWorker.addEventListener('statechange', () => {
+                                    if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                        // New version available
+                                        if (confirm('Neue Version verfügbar! Jetzt aktualisieren?')) {
+                                            newWorker.postMessage({ type: 'SKIP_WAITING' });
+                                            window.location.reload();
+                                        }
+                                    }
+                                });
+                            });
+                        }, function(err) {
+                            console.log('🎰 ServiceWorker registration failed:', err);
+                        });
+                    
+                    // Listen for service worker controller change
+                    navigator.serviceWorker.addEventListener('controllerchange', () => {
+                        window.location.reload();
+                    });
+                });
+            }
+
+            // PWA Install Prompt
+            let deferredPrompt;
+            
+            window.addEventListener('beforeinstallprompt', (e) => {
+                console.log('🎰 PWA Install prompt triggered');
+                e.preventDefault();
+                deferredPrompt = e;
+                
+                // Show install button/banner after app loads
+                setTimeout(() => {
+                    if (deferredPrompt && !window.matchMedia('(display-mode: standalone)').matches) {
+                        const installBanner = document.createElement('div');
+                        installBanner.innerHTML = `
+                            <div style="
+                                position: fixed;
+                                top: 20px;
+                                left: 50%;
+                                transform: translateX(-50%);
+                                background: #ffd700;
+                                color: #000;
+                                padding: 10px 20px;
+                                border-radius: 25px;
+                                font-weight: bold;
+                                cursor: pointer;
+                                z-index: 10000;
+                                box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+                                animation: bounce 2s infinite;
+                            " onclick="installPWA()">
+                                📱 Als App installieren
+                            </div>
+                            <style>
+                                @keyframes bounce {
+                                    0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+                                    40% { transform: translateX(-50%) translateY(-10px); }
+                                    60% { transform: translateX(-50%) translateY(-5px); }
+                                }
+                            </style>
+                        `;
+                        document.body.appendChild(installBanner);
+                        
+                        // Auto-hide after 10 seconds
+                        setTimeout(() => {
+                            if (installBanner && installBanner.parentNode) {
+                                installBanner.parentNode.removeChild(installBanner);
+                            }
+                        }, 10000);
+                    }
+                }, 3000);
+            });
+            
+            // Install PWA function
+            window.installPWA = async () => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    const { outcome } = await deferredPrompt.userChoice;
+                    console.log('🎰 PWA Install outcome:', outcome);
+                    deferredPrompt = null;
+                    
+                    // Remove install banner
+                    const banner = document.querySelector('div[onclick="installPWA()"]');
+                    if (banner && banner.parentNode) {
+                        banner.parentNode.removeChild(banner.parentNode);
+                    }
+                }
+            };
+
+            // Analytics (keeping minimal tracking)
             !(function (t, e) {
                 var o, n, p, r;
                 e.__SV ||
@@ -131,7 +230,6 @@
                                     var e = "posthog";
                                     return (
                                         "posthog" !== a && (e += "." + a),
-                                        t || (e += " (stub)"),
                                         e
                                     );
                                 },
@@ -153,7 +251,7 @@
             })(document, window.posthog || []);
             posthog.init("phc_yJW1VjHGGwmCbbrtczfqqNxgBDbhlhOWcdzcIJEOTFE", {
                 api_host: "https://us.i.posthog.com",
-                person_profiles: "identified_only", // or 'always' to create profiles for anonymous users as well
+                person_profiles: "identified_only",
             });
         </script>
     </body>
