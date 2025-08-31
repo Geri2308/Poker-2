@@ -16,34 +16,50 @@ const PokerApp = () => {
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
 
-  // Set poker background with direct inline style
+  // Set poker background with robust loading
   useEffect(() => {
-    // Add poker cards background to body
-    const pokerStyle = document.createElement('style');
-    pokerStyle.textContent = `
-      body::after {
-        content: "";
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background-image: url('${pokerCardsBg}');
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        background-attachment: fixed;
-        opacity: 0.15;
-        pointer-events: none;
-        z-index: -1;
+    const setPokerBackground = () => {
+      // Create style element for poker background
+      const existingStyle = document.getElementById('poker-bg-style');
+      if (existingStyle) {
+        existingStyle.remove();
       }
-    `;
-    document.head.appendChild(pokerStyle);
+
+      const style = document.createElement('style');
+      style.id = 'poker-bg-style';
+      style.textContent = `
+        body {
+          background-image: url(${pokerCardsBg}) !important;
+          background-size: cover !important;
+          background-position: center !important;
+          background-repeat: no-repeat !important;
+          background-attachment: fixed !important;
+        }
+        
+        body::after {
+          content: "" !important;
+          position: fixed !important;
+          top: 0 !important;
+          left: 0 !important;
+          right: 0 !important;
+          bottom: 0 !important;
+          background: linear-gradient(135deg, rgba(0,82,204,0.7) 0%, rgba(10,61,38,0.8) 100%) !important;
+          pointer-events: none !important;
+          z-index: -1 !important;
+        }
+      `;
+      
+      document.head.appendChild(style);
+      console.log('🃏 Poker cards background applied successfully!');
+    };
+
+    // Apply background after component mounts
+    setTimeout(setPokerBackground, 100);
     
     return () => {
-      // Cleanup
-      if (document.head.contains(pokerStyle)) {
-        document.head.removeChild(pokerStyle);
+      const style = document.getElementById('poker-bg-style');
+      if (style) {
+        style.remove();
       }
     };
   }, []);
