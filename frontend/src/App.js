@@ -16,17 +16,35 @@ const PokerApp = () => {
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
 
-  // Set poker background
+  // Set poker background with direct inline style
   useEffect(() => {
-    document.body.style.backgroundImage = `url(${pokerCardsBg})`;
-    document.body.style.backgroundSize = 'cover';
-    document.body.style.backgroundPosition = 'center';
-    document.body.style.backgroundRepeat = 'no-repeat';
-    document.body.style.backgroundAttachment = 'fixed';
+    // Add poker cards background to body
+    const pokerStyle = document.createElement('style');
+    pokerStyle.textContent = `
+      body::after {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: url('${pokerCardsBg}');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        opacity: 0.15;
+        pointer-events: none;
+        z-index: -1;
+      }
+    `;
+    document.head.appendChild(pokerStyle);
     
     return () => {
-      // Cleanup on unmount
-      document.body.style.backgroundImage = '';
+      // Cleanup
+      if (document.head.contains(pokerStyle)) {
+        document.head.removeChild(pokerStyle);
+      }
     };
   }, []);
 
