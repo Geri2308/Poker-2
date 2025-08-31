@@ -74,15 +74,29 @@ body::after {
 }
 
 .login-card {
-  background: rgba(0,0,0,0.8);
-  border: 2px solid var(--poker-gold);
+  background: rgba(0,0,0,0.85);
+  border: 3px solid var(--poker-gold);
   border-radius: 20px;
   padding: 40px;
   text-align: center;
-  box-shadow: var(--card-shadow);
-  backdrop-filter: blur(10px);
+  box-shadow: var(--card-shadow), var(--card-glow);
+  backdrop-filter: blur(15px);
   max-width: 400px;
   width: 90%;
+  position: relative;
+}
+
+.login-card::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, var(--poker-gold), var(--poker-blue), var(--poker-gold));
+  border-radius: 22px;
+  z-index: -1;
+  opacity: 0.7;
 }
 
 .poker-title {
