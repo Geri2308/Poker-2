@@ -455,11 +455,25 @@ body::after {
 
 /* Admin Controls */
 .admin-controls {
-  background: rgba(0,0,0,0.8);
+  background: rgba(0,20,40,0.9);
   border: 2px solid var(--poker-gold);
   border-radius: 15px;
   padding: 25px;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(15px);
+  box-shadow: var(--card-shadow), var(--card-glow);
+  position: relative;
+}
+
+.admin-controls::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255,215,0,0.1) 0%, transparent 50%, rgba(0,82,204,0.1) 100%);
+  border-radius: 13px;
+  pointer-events: none;
 }
 
 .edit-button, .save-button {
