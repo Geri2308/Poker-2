@@ -4,12 +4,15 @@
 :root {
   --poker-green: #0f5132;
   --poker-dark-green: #0a3d26;
+  --poker-blue: #0052cc;
+  --poker-dark-blue: #002966;
   --poker-gold: #ffd700;
   --poker-red: #dc3545;
   --poker-white: #ffffff;
   --poker-black: #000000;
-  --card-shadow: 0 4px 8px rgba(0,0,0,0.3);
-  --poker-gradient: linear-gradient(135deg, #0f5132 0%, #0a3d26 100%);
+  --card-shadow: 0 8px 16px rgba(0,0,0,0.4);
+  --poker-gradient: linear-gradient(135deg, #0052cc 0%, #002966 50%, #0f5132 100%);
+  --card-glow: 0 0 20px rgba(255,215,0,0.3);
 }
 
 * {
