@@ -1,0 +1,67 @@
+{
+  "short_name": "Poker Ranking",
+  "name": "Poker Ranking & Blindtimer PWA",
+  "description": "Eine professionelle Poker-Ranking App mit integriertem Blindtimer",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjAiIGZpbGw9IiMwZjUxMzIiLz4KPHN2ZyB4PSI0OCIgeT0iNDgiIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmQ3MDAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPHA+PHBhdGggZD0iTTExIDIwQTcgNyAwIDAgMSA5LjggNi4xQzE1LjUgNS40IDE5IDEwLjEgMTkgMTV2MCIvPgo8cGF0aCBkPSJtMjEuNyA2LjMtMS4xIDEuMS4xIDEuNS44LjcgMS44LS4zIDEuMS0xLjEtLjItMS40LS44LS43LTEuNy4yWiIvPgo8cGF0aCBkPSJNMTkgMTVoLTN2LTNIMTNhMSAxIDAgMCAwLTEgMXYyaDIuNGEuNi42IDAgMCAxIC42LjZ2MS40aDMiLz4KPHBhdGggZD0iTTkgMTJoMyIvPgo8cGF0aCBkPSJNOSAxNWgzIi8+CjxwYXRoIGQ9Ik05IDE4aDMiLz4KPC9zdmc+Cjwvc3ZnPgo=",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iNTAiIGZpbGw9IiMwZjUxMzIiLz4KPHN2ZyB4PSIxMjgiIHk9IjEyOCIgd2lkdGg9IjI1NiIgaGVpZ2h0PSIyNTYiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZkNzAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik0xMSAyMEE3IDcgMCAwIDEgOS44IDYuMUMxNS41IDUuNCAxOSAxMC4xIDE5IDE1djAiLz4KPHA+PHBhdGggZD0ibTIxLjcgNi4zLTEuMSAxLjEuMSAxLjUuOC43IDEuOC0uMyAxLjEtMS4xLS4yLTEuNC0uOC0uNy0xLjcuMloiLz4KPHA+PHBhdGggZD0iTTE5IDE1aC0zdi0zSDEzYTEgMSAwIDAgMC0xIDF2MmgyLjRhLjYuNiAwIDAgMSAuNi42djEuNGgzIi8+CjxwYXRoIGQ9Ik05IDEyaDMiLz4KPHA+PHBhdGggZD0iTTkgMTVoMyIvPgo8cGF0aCBkPSJNOSAxOGgzIi8+Cjwvc3ZnPgo8L3N2Zz4K",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay"],
+  "theme_color": "#0f5132",
+  "background_color": "#0f5132",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "categories": ["games", "utilities", "sports"],
+  "lang": "de-DE",
+  "dir": "ltr",
+  "shortcuts": [
+    {
+      "name": "Ranking anzeigen",
+      "short_name": "Ranking",
+      "description": "Zeige Poker-Ranking der Spieler",
+      "url": "/?view=ranking",
+      "icons": [
+        {
+          "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZDcwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTIgMmw0IDh2N2gtOHYtN3o0IDBoNCIvPjwvc3ZnPg==",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Blindtimer starten",
+      "short_name": "Timer",
+      "description": "Poker Blindtimer öffnen",
+      "url": "/?view=blindtimer",
+      "icons": [
+        {
+          "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZDcwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIvPjxwb2x5bGluZSBwb2ludHM9IjEyLDYgMTIsMTIgMTYsMTQiLz48L3N2Zz4=",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQwIiBoZWlnaHQ9IjQyNyIgdmlld0JveD0iMCAwIDI0MCA0MjciIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iNDI3IiByeD0iMjAiIGZpbGw9IiMwZjUxMzIiLz4KPHN2ZyB4PSI3MiIgeT0iMTgwIiB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZkNzAwIiBzdHJva2Utd2lkdGg9IjMiPgo8cGF0aCBkPSJNMTIgMmw0IDh2N2gtOHYtN3o0IDBoNCIvPgo8L3N2Zz4KPHR4dCB4PSIxMjAiIHk9IjMwMCIgZmlsbD0iI2ZmZDcwMCIgZm9udC1zaXplPSIxOCIgZm9udC1mYW1pbHk9IkFyaWFsIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Qb2tlciBSYW5raW5nPC90eHQ+Cjx0eHQgeD0iMTIwIiB5PSIzMjAiIGZpbGw9IiNmZmZmZmYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtZmFtaWx5PSJBcmlhbCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U3BpZWxlcnJhbmtpbmcgJiBCbGluZHRpbWVyPC90eHQ+Cjwvc3ZnPgo=",
+      "sizes": "240x427",
+      "type": "image/svg+xml",
+      "form_factor": "narrow"
+    }
+  ],
+  "prefer_related_applications": false,
+  "edge_side_panel": {
+    "preferred_width": 400
+  }
+}
