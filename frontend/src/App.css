@@ -233,21 +233,34 @@ body::after {
 }
 
 .player-card {
-  background: rgba(0,0,0,0.8);
+  background: rgba(0,20,40,0.9);
   border: 2px solid var(--poker-gold);
   border-radius: 15px;
   padding: 20px;
   text-align: center;
   position: relative;
-  box-shadow: var(--card-shadow);
-  backdrop-filter: blur(10px);
+  box-shadow: var(--card-shadow), var(--card-glow);
+  backdrop-filter: blur(15px);
   transition: all 0.3s ease;
 }
 
 .player-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.5), var(--card-glow);
   border-color: #ffed4e;
+  background: rgba(0,82,204,0.2);
+}
+
+.player-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255,215,0,0.1) 0%, transparent 50%, rgba(0,82,204,0.1) 100%);
+  border-radius: 13px;
+  pointer-events: none;
 }
 
 .player-rank {
