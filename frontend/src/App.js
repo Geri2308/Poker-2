@@ -3,6 +3,7 @@ import './App.css';
 import axios from 'axios';
 import { useToast } from './hooks/use-toast';
 import { Toaster } from './components/ui/toaster';
+import pokerCardsBg from './poker-cards-bg.jpg';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
