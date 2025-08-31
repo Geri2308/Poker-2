@@ -30,26 +30,8 @@ body {
   position: relative;
 }
 
-/* Poker Cards Background with local image */
+/* Enhanced overlay for poker cards background */
 body::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image: url('/poker-cards-bg.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  opacity: 0.25;
-  pointer-events: none;
-  z-index: -2;
-}
-
-/* Additional overlay for better text readability */
-body::after {
   content: "";
   position: fixed;
   top: 0;
@@ -61,7 +43,13 @@ body::after {
     radial-gradient(circle at 80% 20%, rgba(0,41,102,0.5) 0%, transparent 60%),
     linear-gradient(135deg, rgba(15,81,50,0.85) 0%, rgba(10,61,38,0.9) 100%);
   pointer-events: none;
-  z-index: -1;
+  z-index: 1;
+}
+
+/* Content above overlay */
+.poker-app, .poker-login {
+  position: relative;
+  z-index: 2;
 }
 
 /* Login Screen */
